@@ -24,6 +24,16 @@ attempt {
   selectedOption: optionId,
   isCorrect: boolean //for convenience
   isConfident: boolean //i.e. "I'm confident my answer is correct"
+  timestamp: number //UTC
+}
+
+quizAttempt {
+  userId: number,
+  quizId: number,
+  attempts: Attempt[],
+  score: number // (correct/total)
+  confidence: number // (total isConfident - total isCorrect); 0 is perfect estimation accuracy
+  timestamp: number //UTC
 }
 
 course {       //LTI login grants access to one course
