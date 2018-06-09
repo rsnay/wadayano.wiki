@@ -32,8 +32,9 @@ quizAttempt {
   userId: number,
   quizId: number,
   attempts: Attempt[],
-  score: number // (correct/total)
-  confidence: number // (total isConfident - total isCorrect); 0 is perfect estimation accuracy
+  score: number, // (correct/total)
+  confidenceError: number, // sum of forEach(attempt =>  abs(isConfident - isCorrect)); 0 is perfect estimation accuracy
+  confidenceBias: number, // sum of forEach(attempt => isConfident - isCorrect); positive == overestimated
   timestamp: number //UTC
 }
 
