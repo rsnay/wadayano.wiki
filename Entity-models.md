@@ -1,6 +1,7 @@
 ```
 option {
   id: number,
+  itemId: number,   //this is the simplest way, but won't allow easy recycling of distractors.
   text: string, //e.g. "Riboflavin"
   isCorrect: boolean
 }
